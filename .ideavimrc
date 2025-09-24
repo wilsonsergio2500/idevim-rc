@@ -1,0 +1,213 @@
+
+
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+set idearefactormode=keep
+set ideajoin
+set surround
+set easymotion
+
+let mapleader = " "
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+imap jj <Esc>
+set timeoutlen=1000
+set scrolloff=5
+
+" Do incremental searching.
+set incsearch
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
+
+" Navigation
+nmap <leader>h <action>(PreviousTab)
+nmap <leader>l <action>(NextTab)
+nmap <leader>1 <action>(GoToTab1)
+nmap <leader>2 <action>(GoToTab2)
+nmap <leader>3 <action>(GoToTab3)
+nmap <leader>4 <action>(GoToTab4)
+nmap <leader>5 <action>(GoToTab5)
+nmap <leader>6 <action>(GoToTab6)
+nmap <leader>7 <action>(GoToTab7)
+nmap <leader>bd <action>(CloseEditor)
+nmap <leader>bb :qa<CR>
+
+nmap <leader>i <action>(Generate)
+nmap <leader>e <action>(GotoNextError)
+nmap <leader>nf <action>(NewFile)
+map <Leader>a <Action>(ShowIntentionActions)
+map <Leader>ai <Action>(AIIntentionsActionGroupJS)
+nmap <leader>dir <action>(ActivateProjectToolWindow)
+map <leader>re <Action>(RenameFile)
+map <leader>nd <Action>(NewDirectory)
+
+" tab
+map <leader>sl <Action>(MoveTabRight)
+map <leader>tr <Action>(MoveTabRight)
+map <leader>sj <Action>(MoveTabDown)
+map <leader>td <Action>(MoveTabDown)
+map <leader>sh <Action>(MoveTabLeft)
+map <leader>sk <Action>(MoveTabUp)
+map <leader>sh <Action>(SplitHorizontally)
+map <leader>sV <Action>(SplitVertically)
+map <leader>su <Action>(Unsplit)
+
+" Navigate splits
+nnoremap <C-Left> <C-W>h
+nnoremap <C-Right> <C-W>l
+nnoremap <C-Up> <C-W>k
+nnoremap <C-Down> <C-W>
+
+" Refactorings
+map <Leader>r :action RenameElement<CR>
+map <Leader>R <Action>(Refactorings.QuickListPopupAction)
+map <Leader>s :action EditorSelectWord<CR>
+nmap <Leader>oi <Action>(OptimizeImports)
+nmap <Leader>sw <Action>(SurroundWith)
+
+" Code Navigation
+map <Leader>gi <Action>(GotoImplementation)
+nmap <Leader>u :action ShowUsages<CR>
+nmap <Leader>rf <Action>(RecentFiles)
+nmap <Leader>rF <Action>(RecentChangedFiles)
+nmap <Leader>so <Action>(SelectAllOccurrences)
+nmap <Leader>pc <Action>(JumpToLastChange)
+nmap <Leader>nc <Action>(JumpToNextChange)
+nmap <Leader>gk <Action>(MethodUp)
+nmap <Leader>gj <Action>(MethodDown)
+nmap gk <Action>(MethodUp)
+nmap gj <Action>(MethodDown)
+nmap <Leader>ss <Action>(SelectInProjectView)
+nmap <Leader>gb <Action>(Back)
+nmap <Leader>gf <Action>(Forward)
+map <Leader>rl <Action>(RecentLocations)
+map <Leader>oo <Action>(FileStructurePopup)
+nnoremap <leader>tc :  /constructor<CR>
+Plug 'terryma/vim-multiple-cursors'
+map mc <A-n>
+nmap <S-C-n> <Plug>AllWholeOccurrences
+xmap <S-C-n> <Plug>AllWholeOccurrences
+noremap <leader>tc :  /constructor<CR>
+noremap <leader>te :  /export<CR>
+
+" AI Navigations
+nmap <Leader>aw <Action>(ActivateAIAssistantToolWindow)
+nmap <Leader>als <Action>(AIAssistant.ToolWindow.Snippet.InsertAtCaret)
+nmap <Leader>aig <Action>(AIAssistant.Editor.AskAiAssistantInEditor)
+nmap <Leader>aii <Action>(CallInlineCompletionAction)
+nmap <Leader>ay <Action>(InsertInlineCompletionAction)
+
+" Database Navigation
+nmap <Leader>ddb <Action>(ActivateDatabaseToolWindow)
+nmap <Leader>ddq <Action>(Jdbc.OpenConsole.Any)
+
+
+" Bookmarks
+nnoremap <leader>M :action ToggleBookmarkWithMnemonic<CR>
+nnoremap <leader>m :action ShowBookmarks<CR>
+
+"" Running Code Approaches
+nmap <leader>rr :action Run<CR>
+nmap <leader>rd :action Debug<CR>
+nmap <leader>rs :action Stop<CR>
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+nmap <leader>d :action Debug<CR>
+nmap <leader>bm <Action>(BuildMenu)
+nmap <leader>xc <Action>(RebuildSolutionAction)
+nmap <leader>xt <Action>(XDebugger.AttachToProcess)
+
+" debugger
+noremap <leader>de :action QuickEvaluateExpression<CR>
+noremap <leader>dE :action EvaluateExpression<CR>
+vnoremap <leader>di :action Debugger.AddInlineWatch<CR>
+vnoremap <leader>dw :action Debugger.AddToWatch<CR>
+nnoremap <leader>dt :action ToggleLineBreakpoint<CR>
+nnoremap <leader>dr :action Debugger.RemoveAllBreakpointsInFile<CR>
+nnoremap <leader>dR :action Debugger.RemoveAllBreakpoints<CR>
+nnoremap <leader>dm :action XDebugger.MuteBreakpoints<CR>
+nnoremap <leader>dc :action ForceRunToCursor<CR>
+nnoremap <leader>ddo :action StepOver<CR>
+nnoremap <leader>ddr :action Resume<CR>
+nnoremap <leader>dde :action StepOut<CR>
+nnoremap <leader>ddi :action ForceStepInto<CR>
+nmap <leader>xl <action>(ViewBreakpoints)
+
+
+" AceJump
+nmap <Space>w :action AceAction<CR>
+nmap <Space>ro :action AceLineAction<CR>
+nmap <Space>t :action AceTargetAction<CR>
+
+" Find Usages
+map <Leader>f <Action>(FindUsages)
+map <Leader>F <Action>(HighLightUsagesInFile)
+map <Leader>ef <Action>(FindInPath)
+
+" todo
+nmap <leader>td <Action>(ActivateTODOToolWindow)
+
+" zen mode
+nmap <leader>zm <Action>(ToggleZenMode)
+
+"menu
+nmap <leader>mw <Action>(ToolWindowsGroup)
+nmap <leader>mm <Action>(MainMenu)
+nmap <leader>ma <Action>(AnalyzeMenu)
+nmap <leader>mb <Action>(BuildMenu)
+nmap <leader>mt <Action>(EditorTabPopupMenu)
+nmap <leader>mf <Action>(FindMenuGroup)
+nmap <leader>mc <Action>(CodeMenu)
+nmap <leader>ms <Action>(ScopeViewPopupMenu)
+nmap <leader>dln <Action>(ToggleLineNumbers)
+
+" formatting
+nmap <leader>fc <Action>(ReformatCode)
+nmap <leader>cl <Action>(CommentByLineComment)
+map <leader>cb <Action>(CommentByBlockComment)
+
+" git
+map <leader>gtt <Action>(ActivateCommitToolWindow)
+map <leader>gts <Action>(Git.Commit.Stage)
+map <leader>gti <Action>(Git.Stage.Add.Tracked)
+map <leader>gtai <Action>(Vcs.LLMCommitMessageAction)
+map <leader>gtm <Action>(Git.Stage.Add.Tracked) \| <Action>(Git.Commit.Stage) \| :sleep 10<CR> <Action>(Vcs.LLMCommitMessageAction)
+nmap <leader>gtp <Action>(Vcs.Push)
+
+
+vnoremap <Tab> >gv
+vnoremap <S-Tab> <gv
+
+nnoremap <A-j> :m +1<CR>
+nnoremap <A-k> :m -2<CR>
+
+" Open configuration File
+noremap <leader>cc :edit  ~/.ideavimrc<CR>
+noremap <leader>cs :source ~/.ideavimrc<CR>
+
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+"map \r <Action>(ReformatCode)
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+
+"" Map \b to toggle the breakpoint on the current line
+"map \b <Action>(ToggleLineBreakpoint)
+set NERDTree
+let g:NERDTreeMapActivateNode='l'
+let g:NERDTreeMapJumpParent='h'
+ideavim.txt
+Displaying ideavim.txt.
