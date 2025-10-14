@@ -143,6 +143,7 @@ nnoremap <leader>ddr :action Resume<CR>
 nnoremap <leader>dde :action StepOut<CR>
 nnoremap <leader>ddi :action ForceStepInto<CR>
 nmap <leader>xl <action>(ViewBreakpoints)
+nmap <leader>xa <action>(XDebugger.AttachToProcess)
 
 
 " AceJump
@@ -184,6 +185,8 @@ map <leader>gti <Action>(Git.Stage.Add.Tracked)
 map <leader>gtai <Action>(Vcs.LLMCommitMessageAction)
 map <leader>gtm <Action>(Git.Stage.Add.Tracked) \| <Action>(Git.Commit.Stage) \| :sleep 10<CR> <Action>(Vcs.LLMCommitMessageAction)
 nmap <leader>gtp <Action>(Vcs.Push)
+map <leader>yp <Action>(Git.Pull)
+map <leader>yl <Action>(Git.Branches)
 
 
 vnoremap <Tab> >gv
