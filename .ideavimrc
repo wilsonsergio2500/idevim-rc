@@ -101,6 +101,8 @@ nmap <S-C-n> <Plug>AllWholeOccurrences
 xmap <S-C-n> <Plug>AllWholeOccurrences
 noremap <leader>tc :  /constructor<CR>
 noremap <leader>te :  /export<CR>
+nmap <Leader>rp <Action>(ManageRecentProjects)
+nmap <Leader>gl <Action>(GotoLine)
 
 " AI Navigations
 nmap <Leader>aw <Action>(ActivateAIAssistantToolWindow)
