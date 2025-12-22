@@ -48,7 +48,6 @@ nmap <leader>i <action>(Generate)
 nmap <leader>e <action>(GotoNextError)
 nmap <leader>nf <action>(NewFile)
 map <Leader>a <Action>(ShowIntentionActions)
-map <Leader>ai <Action>(AIIntentionsActionGroupJS)
 nmap <leader>dir <action>(ActivateProjectToolWindow)
 map <leader>re <Action>(RenameFile)
 map <leader>nd <Action>(NewDirectory)
@@ -105,16 +104,26 @@ nmap <Leader>rp <Action>(ManageRecentProjects)
 nmap <Leader>gl <Action>(GotoLine)
 
 " AI Navigations
+" Artificial Intelligent Assistant Navigations
 nmap <Leader>aw <Action>(ActivateAIAssistantToolWindow)
 nmap <Leader>als <Action>(AIAssistant.ToolWindow.Snippet.InsertAtCaret)
 nmap <Leader>aig <Action>(AIAssistant.Editor.AskAiAssistantInEditor)
 nmap <Leader>aii <Action>(CallInlineCompletionAction)
 nmap <Leader>ay <Action>(InsertInlineCompletionAction)
+nmap <leader>aij <Action>(ActivateElectroJunToolWindowToolWindow)
+nmap <Leader>is <Action>(CallInlineCompletionAction)
+nmap <Leader>ij <Action>(ActivateElectroJunToolWindowToolWindow)
+nmap <Leader>iw <Action>(ActivateAIAssistantToolWindow)
+nmap <Leader>ai <Action>(AIIntentionsToolbarActionGroupPopup)
+
+" Terminal Navigation
+nmap <Leader>ta <Action>(ActivateTerminalToolWindow)
 
 " Database Navigation
 nmap <Leader>ddb <Action>(ActivateDatabaseToolWindow)
 nmap <Leader>ddq <Action>(Jdbc.OpenConsole.Any)
-
+nmap <Leader>qe <Action>(Console.Jdbc.Execute)
+nmap <Leader>qs <Action>(Console.Jdbc.ChooseSchema)
 
 " Bookmarks
 nnoremap <leader>M :action ToggleBookmarkWithMnemonic<CR>
@@ -129,6 +138,7 @@ nmap <leader>d :action Debug<CR>
 nmap <leader>bm <Action>(BuildMenu)
 nmap <leader>xc <Action>(RebuildSolutionAction)
 nmap <leader>xt <Action>(XDebugger.AttachToProcess)
+nmap <leader>xx :action Run<CR>
 
 " debugger
 noremap <leader>de :action QuickEvaluateExpression<CR>
@@ -187,6 +197,9 @@ map <leader>gti <Action>(Git.Stage.Add.Tracked)
 map <leader>gtai <Action>(Vcs.LLMCommitMessageAction)
 map <leader>gtm <Action>(Git.Stage.Add.Tracked) \| <Action>(Git.Commit.Stage) \| :sleep 10<CR> <Action>(Vcs.LLMCommitMessageAction)
 nmap <leader>gtp <Action>(Vcs.Push)
+nmap <leader>yr <Action>(Git.Stage.Revert)
+map <leader>yw <Action>(ActivateCommitToolWindow)
+map <leader>yww <Action>(ActivateCommitToolWindow) | :sleep 100m | :normal! <Tab><CR>
 map <leader>yp <Action>(Git.Pull)
 map <leader>yl <Action>(Git.Branches)
 
